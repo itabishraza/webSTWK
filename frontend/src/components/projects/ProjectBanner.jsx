@@ -7,53 +7,122 @@ import {
   FaLaptopCode,
   FaGithub,
 } from "react-icons/fa";
+import { motion, useReducedMotion } from "framer-motion";
 
 const ProjectBanner = () => {
+  const reduceMotion = useReducedMotion();
+
+  const stats = [
+    {
+      icon: <FaProjectDiagram />,
+      value: "50+",
+      label: "Projects",
+    },
+    {
+      icon: <FaUsers />,
+      value: "25+",
+      label: "Clients",
+    },
+    {
+      icon: <FaLaptopCode />,
+      value: "MERN",
+      label: "Stack",
+    },
+    {
+      icon: <FaGithub />,
+      value: "Open",
+      label: "Source",
+    },
+  ];
+
+  const fadeUp = {
+    hidden: { opacity: 0, y: 25 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.7, ease: "easeOut" },
+    },
+  };
+
   return (
-    <section className="relative overflow-hidden bg-[#22233b] text-white">
+    <section className="relative isolate overflow-hidden bg-[#22233b] text-white">
 
-      {/* Background Blur */}
-      <div className="absolute -top-32 -left-32 h-72 w-72 rounded-full bg-[#EF6D58]/20 blur-3xl"></div>
-      <div className="absolute -bottom-32 -right-32 h-72 w-72 rounded-full bg-[#EF6D58]/20 blur-3xl"></div>
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
 
-      <div className="relative max-w-7xl mx-auto px-5 md:px-10 py-14 md:py-20">
+        <div className="absolute -left-32 -top-32 h-72 w-72 rounded-full bg-[#EF6D58]/20 blur-[100px]" />
+
+        <div className="absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-[#EF6D58]/15 blur-[110px]" />
+
+        <div className="absolute inset-0 opacity-[0.045]">
+          <div
+            className="h-full w-full"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)",
+              backgroundSize: "45px 45px",
+            }}
+          />
+        </div>
+
+      </div>
+
+      {/* Main Container */}
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10 pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-16 lg:pb-20">
 
         {/* Breadcrumb */}
-        <div className="flex flex-wrap items-center gap-2 text-sm text-gray-300 mb-8">
-
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          animate="visible"
+          className="mb-0 flex flex-wrap items-center gap-2 text-sm text-gray-400"
+          // className="mb-5 flex flex-wrap items-center gap-2 text-sm text-gray-400"
+        >
           <Link
             to="/"
-            className="hover:text-[#EF6D58] transition"
+            className="transition-colors duration-300 hover:text-[#EF6D58]"
           >
             Home
           </Link>
 
-          <span>/</span>
+          <span className="text-gray-600">/</span>
 
-          <span className="text-[#EF6D58]">
+          <span className="font-medium text-[#EF6D58]">
             Projects
           </span>
+        </motion.div>
 
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        {/* Hero Grid */}
+        <div className="grid min-w-0 items-center gap-12 lg:grid-cols-2 lg:gap-16">
 
           {/* Left Content */}
-          <div>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            animate="visible"
+            className="min-w-0"
+          >
 
-            <p className="uppercase tracking-[4px] text-[#EF6D58] text-sm font-semibold mb-4">
-              Our Portfolio
-            </p>
+            {/* Label */}
+            <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-[#EF6D58]/30 bg-[#EF6D58]/10 px-4 py-2">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF6D58]" />
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+              <span className="text-xs font-semibold uppercase tracking-[2px] text-[#F3D1BF]">
+                Our Portfolio
+              </span>
+            </div>
+
+            {/* Heading */}
+            <h1 className="text-3xl font-bold leading-[1.2] tracking-tight sm:text-4xl md:text-5xl xl:text-[56px]">
               Turning Ideas Into
-              <br />
-              <span className="text-[#EF6D58]">
+
+              <span className="mt-2 block text-[#EF6D58]">
                 Successful Digital Products
               </span>
             </h1>
 
-            <p className="mt-6 text-gray-300 leading-8 text-base md:text-lg max-w-xl">
+            {/* Description */}
+            <p className="mt-6 max-w-xl text-sm leading-7 text-gray-300 sm:text-base sm:leading-8">
               Explore some of our recent web development projects crafted
               using modern technologies like React.js, Node.js, Express,
               MongoDB, and Tailwind CSS. Every project is built with
@@ -61,125 +130,182 @@ const ProjectBanner = () => {
             </p>
 
             {/* Buttons */}
-
-            <div className="flex flex-col sm:flex-row gap-4 mt-10">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
 
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-[#EF6D58] px-8 py-4 rounded-xl font-semibold hover:scale-105 transition"
+                className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#EF6D58] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#EF6D58]/20 transition-all duration-300 hover:-translate-y-1 hover:bg-[#e85e49] hover:shadow-xl hover:shadow-[#EF6D58]/30 sm:px-8"
               >
                 Start Your Project
-                <FaArrowRight />
+
+                <FaArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               <Link
                 to="/services"
-                className="inline-flex items-center justify-center border border-white/20 px-8 py-4 rounded-xl hover:bg-white hover:text-[#22233b] transition"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:border-[#EF6D58] hover:bg-white hover:text-[#22233b] sm:px-8"
               >
                 Our Services
               </Link>
 
             </div>
 
-          </div>
+            {/* Bottom Note */}
+            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs text-gray-400 sm:text-sm">
+              <span className="h-px w-8 bg-[#EF6D58]" />
+              Modern Design
+              <span className="text-gray-600">•</span>
+              Clean Development
+              <span className="text-gray-600">•</span>
+              Reliable Solutions
+            </div>
 
-          {/* Right Card */}
+          </motion.div>
 
-          <div className="flex justify-center">
+          {/* Right Project Card */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: 45 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="relative mx-auto w-full max-w-[470px] min-w-0"
+          >
 
-            <div className="relative w-full max-w-md">
+            {/* Glow */}
+            <div className="absolute -inset-5 rounded-[35px] bg-[#EF6D58]/15 blur-3xl" />
 
-              <div className="absolute inset-0 bg-[#EF6D58]/20 blur-3xl rounded-full"></div>
+            {/* Decorative Circle */}
+            <div className="absolute -right-5 -top-5 h-24 w-24 rounded-full border border-[#EF6D58]/30" />
 
-              <div className="relative bg-[#2d2f4b] border border-[#3b3d63] rounded-3xl p-8 shadow-2xl">
+            {/* Main Card */}
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#2D2F4B] p-5 shadow-2xl sm:p-7">
 
-                <div className="w-20 h-20 mx-auto rounded-2xl bg-[#EF6D58] flex items-center justify-center text-4xl text-white">
+              {/* Card Top */}
+              <div className="mb-7 flex items-center justify-between border-b border-white/10 pb-5">
 
-                  <FaProjectDiagram />
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[2px] text-[#EF6D58]">
+                    webSTWK
+                  </p>
 
+                  <p className="mt-1 text-xs text-gray-400">
+                    Digital Solutions
+                  </p>
                 </div>
 
-                <h3 className="text-3xl font-bold text-center mt-8">
-                  Project Highlights
-                </h3>
+                <div className="rounded-full border border-[#EF6D58]/30 bg-[#EF6D58]/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#F3D1BF]">
+                  Our Work
+                </div>
 
-                <p className="text-center text-gray-400 leading-7 mt-4">
-                  Building scalable websites and web applications for
-                  startups, businesses, and personal brands.
-                </p>
+              </div>
 
-                {/* Stats */}
+              {/* Main Icon */}
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EF6D58] to-[#d95142] text-3xl text-white shadow-lg shadow-[#EF6D58]/20 sm:h-20 sm:w-20 sm:text-4xl">
+                <FaProjectDiagram />
+              </div>
 
-                <div className="grid grid-cols-2 gap-5 mt-10">
+              {/* Heading */}
+              <h3 className="mt-6 text-center text-2xl font-bold sm:text-3xl">
+                Project Highlights
+              </h3>
 
-                  <div className="bg-[#22233b] rounded-xl p-4 text-center border border-[#3d4065]">
+              <p className="mx-auto mt-3 max-w-sm text-center text-sm leading-7 text-gray-400">
+                Building scalable websites and web applications for
+                startups, businesses, and personal brands.
+              </p>
 
-                    <FaProjectDiagram className="mx-auto text-[#EF6D58] text-2xl mb-2" />
+              {/* Stats Grid */}
+              <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4">
 
-                    <h4 className="text-2xl font-bold">
-                      50+
+                {stats.map((item, index) => (
+                  <motion.div
+                    key={item.label}
+                    initial={reduceMotion ? false : { opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.1,
+                    }}
+                    className="group rounded-2xl border border-white/10 bg-[#22233b] p-4 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#EF6D58]/50 hover:bg-[#292b47]"
+                  >
+
+                    <div className="mb-2 flex justify-center text-xl text-[#EF6D58] transition-transform duration-300 group-hover:scale-110 sm:text-2xl">
+                      {item.icon}
+                    </div>
+
+                    <h4 className="text-xl font-bold text-white sm:text-2xl">
+                      {item.value}
                     </h4>
 
-                    <p className="text-gray-400 text-sm">
-                      Projects
+                    <p className="mt-1 text-xs text-gray-400 sm:text-sm">
+                      {item.label}
                     </p>
 
-                  </div>
+                  </motion.div>
+                ))}
 
-                  <div className="bg-[#22233b] rounded-xl p-4 text-center border border-[#3d4065]">
+              </div>
 
-                    <FaUsers className="mx-auto text-[#EF6D58] text-2xl mb-2" />
+              {/* Card Footer */}
+              <div className="mt-6 flex items-center justify-between border-t border-dashed border-white/20 pt-5">
 
-                    <h4 className="text-2xl font-bold">
-                      25+
-                    </h4>
+                <div>
+                  <p className="text-xs font-semibold text-[#F3D1BF]">
+                    Built With Purpose
+                  </p>
 
-                    <p className="text-gray-400 text-sm">
-                      Clients
-                    </p>
+                  <p className="mt-1 text-[10px] text-gray-500">
+                    Ideas into digital experiences
+                  </p>
+                </div>
 
-                  </div>
-
-                  <div className="bg-[#22233b] rounded-xl p-4 text-center border border-[#3d4065]">
-
-                    <FaLaptopCode className="mx-auto text-[#EF6D58] text-2xl mb-2" />
-
-                    <h4 className="text-2xl font-bold">
-                      MERN
-                    </h4>
-
-                    <p className="text-gray-400 text-sm">
-                      Stack
-                    </p>
-
-                  </div>
-
-                  <div className="bg-[#22233b] rounded-xl p-4 text-center border border-[#3d4065]">
-
-                    <FaGithub className="mx-auto text-[#EF6D58] text-2xl mb-2" />
-
-                    <h4 className="text-2xl font-bold">
-                      Open
-                    </h4>
-
-                    <p className="text-gray-400 text-sm">
-                      Source
-                    </p>
-
-                  </div>
-
+                <div className="flex items-center gap-1">
+                  {[...Array(12)].map((_, index) => (
+                    <span
+                      key={index}
+                      className={`h-7 w-[3px] rounded-full ${
+                        index % 3 === 0
+                          ? "bg-[#EF6D58]"
+                          : "bg-gray-500/60"
+                      }`}
+                    />
+                  ))}
                 </div>
 
               </div>
 
             </div>
 
-          </div>
+            {/* Floating Badge */}
+            <motion.div
+              animate={reduceMotion ? {} : { y: [0, -8, 0] }}
+              transition={{
+                duration: 4,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="absolute -bottom-5 -left-3 hidden items-center gap-3 rounded-xl border border-white/10 bg-[#22233b] px-4 py-3 shadow-xl sm:flex"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EF6D58]/15 text-[#EF6D58]">
+                <FaLaptopCode />
+              </div>
+
+              <div>
+                <p className="text-xs font-semibold text-white">
+                  Modern Development
+                </p>
+
+                <p className="text-[10px] text-gray-400">
+                  Fast • Secure • Scalable
+                </p>
+              </div>
+            </motion.div>
+
+          </motion.div>
 
         </div>
 
       </div>
-
     </section>
   );
 };

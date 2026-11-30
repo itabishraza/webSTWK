@@ -5,7 +5,6 @@ import Navbar from "../components/common/Navbar";
 import Footer from "../components/common/Footer";
 
 import ProjectBanner from "../components/projects/ProjectBanner";
-import FeaturedProject from "../components/projects/FeaturedProject";
 import ProjectGrid from "../components/projects/ProjectGrid";
 import Iconwhatsapp from "../components/common/Iconwhatsapp";
 
@@ -28,7 +27,7 @@ const Projects = () => {
 
       <Navbar />
       <ProjectBanner />
-      <FeaturedProject />
+      
       <ProjectGrid />
       <Iconwhatsapp />
       <Footer />

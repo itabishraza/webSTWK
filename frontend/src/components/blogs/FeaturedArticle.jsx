@@ -1,124 +1,209 @@
 import React from "react";
+import { motion } from "framer-motion";
 import featuredBlog from "../../assets/featuredBlog.svg";
+
 import {
-  FaArrowRight,
   FaCalendarAlt,
   FaClock,
   FaUser,
+  FaBookOpen,
+  FaRegBookmark,
 } from "react-icons/fa";
 
 const FeaturedArticle = () => {
   return (
-    <section className="bg-[#F3D1BF] py-12 sm:py-16 md:py-20 lg:py-24 px-5 sm:px-6 md:px-10">
-      <div className="max-w-7xl mx-auto">
+    <section className="relative overflow-hidden bg-[#F3D1BF] py-16 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-12">
 
-        {/* Heading */}
+      {/* Background Decorations */}
+      <div className="absolute top-0 left-0 w-72 h-72 bg-white/30 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="text-center mb-10 md:mb-16">
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#EF6D58]/10 rounded-full blur-[100px] pointer-events-none" />
 
-          <p className="uppercase tracking-[3px] md:tracking-[4px] text-[#EF6D58] text-xs sm:text-sm font-semibold">
-            Featured Article
-          </p>
+      <div className="relative max-w-7xl mx-auto">
 
-          <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold text-[#391400] leading-tight">
-            Editor's Pick
-          </h2>
+        {/* Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-10 sm:mb-14 lg:mb-16"
+        >
 
-          <p className="mt-5 text-[#6B4F45] text-sm sm:text-base md:text-lg leading-7 md:leading-8 max-w-2xl mx-auto">
-            Discover our most valuable article packed with practical
-            knowledge, modern technologies and business insights.
-          </p>
+          <div className="inline-flex items-center gap-2 bg-white/60 border border-[#EF6D58]/20 rounded-full px-4 py-2">
 
-        </div>
+            <FaRegBookmark className="text-[#EF6D58] text-xs" />
 
-        {/* Featured Card */}
-
-        <div className="grid lg:grid-cols-2 overflow-hidden rounded-3xl bg-white shadow-xl">
-
-          {/* Image */}
-
-          <div className="overflow-hidden">
-
-            <img
-              src={featuredBlog}
-              alt="Featured Blog"
-              className="w-full h-60 sm:h-72 md:h-80 lg:h-full object-cover hover:scale-105 transition duration-700"
-            />
+            <span className="text-[#EF6D58] text-xs sm:text-sm font-bold tracking-[2px] uppercase">
+              Featured Article
+            </span>
 
           </div>
 
-          {/* Content */}
+          <h2 className="mt-5 text-3xl sm:text-4xl md:text-5xl font-bold text-[#391400] leading-tight">
+            Editor's <span className="text-[#EF6D58]">Pick.</span>
+          </h2>
 
-          <div className="p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-center">
+          <p className="mt-4 text-[#6B4F45] text-sm sm:text-base md:text-lg leading-7 sm:leading-8">
+            Handpicked insights, practical knowledge and valuable ideas
+            to help you understand technology and grow your business.
+          </p>
 
-            <span className="inline-block w-fit bg-[#EF6D58] text-white text-xs sm:text-sm px-4 py-2 rounded-full font-semibold">
-              ⭐ Featured
-            </span>
+        </motion.div>
 
-            <p className="uppercase tracking-[3px] md:tracking-[4px] text-[#EF6D58] mt-6 text-xs sm:text-sm">
-              Web Development
-            </p>
+        {/* Featured Article Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7 }}
+          className="grid lg:grid-cols-2 overflow-hidden rounded-[24px] sm:rounded-[30px] bg-white shadow-[0_20px_60px_rgba(57,20,0,0.12)] border border-white/70"
+        >
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-[#391400] mt-4 leading-tight">
-              Why Every Business Needs
-              <br />
-              a Modern Website
-              <br />
-              in 2026
+          {/* Image Section */}
+          <div className="relative min-h-[260px] sm:min-h-[340px] lg:min-h-[520px] overflow-hidden group">
+
+            <img
+              src={featuredBlog}
+              alt="Why Every Business Needs a Modern Website"
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+
+            {/* Image Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#22233b]/75 via-transparent to-[#22233b]/10" />
+
+            {/* Image Top Label */}
+            <div className="absolute top-5 left-5 sm:top-7 sm:left-7">
+
+              <span className="inline-flex items-center gap-2 bg-white/95 text-[#391400] px-4 py-2 rounded-full text-xs sm:text-sm font-bold shadow-lg">
+
+                <span className="w-2 h-2 rounded-full bg-[#EF6D58]" />
+
+                Editor's Choice
+
+              </span>
+
+            </div>
+
+            {/* Image Bottom Content */}
+            <div className="absolute bottom-5 left-5 right-5 sm:bottom-8 sm:left-8 sm:right-8">
+
+              <p className="text-[#F3D1BF] text-xs sm:text-sm uppercase tracking-[3px] font-semibold">
+                WebSTWK Insights
+              </p>
+
+              <h3 className="text-white text-xl sm:text-2xl md:text-3xl font-bold mt-2 max-w-md leading-tight">
+                Ideas That Help Businesses Move Forward.
+              </h3>
+
+            </div>
+
+          </div>
+
+          {/* Article Content */}
+          <div className="p-6 sm:p-9 md:p-10 lg:p-12 flex flex-col justify-center">
+
+            {/* Category & Featured Badge */}
+            <div className="flex flex-wrap items-center gap-3">
+
+              <span className="inline-flex items-center gap-2 bg-[#EF6D58]/10 text-[#EF6D58] border border-[#EF6D58]/15 text-xs sm:text-sm px-4 py-2 rounded-full font-bold">
+
+                <FaBookOpen />
+
+                Web Development
+
+              </span>
+
+              <span className="text-[#6B4F45] text-xs sm:text-sm font-medium">
+                Featured Read
+              </span>
+
+            </div>
+
+            {/* Title */}
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#391400] mt-6 leading-[1.2]">
+
+              Why Every Business Needs a Modern Website in 2026
+
             </h2>
 
-            <p className="text-[#6B4F45] text-sm sm:text-base leading-7 md:leading-8 mt-6">
-              A modern website is more than an online presence.
-              It's your digital storefront that builds trust,
-              attracts customers, improves SEO and helps grow
-              your business 24/7. Learn the essential features
-              every successful business website should have.
+            {/* Description */}
+            <p className="text-[#6B4F45] text-sm sm:text-base leading-7 sm:leading-8 mt-5">
+
+              A modern website is more than an online presence. It's your
+              digital storefront that builds trust, attracts customers,
+              improves SEO and helps grow your business 24/7. Discover
+              the essential features every successful business website
+              should have.
+
             </p>
 
-            {/* Meta */}
+            {/* Divider */}
+            <div className="w-full h-px bg-[#391400]/10 my-7" />
 
-            <div className="flex flex-wrap gap-4 sm:gap-6 mt-8 text-[#6B4F45] text-sm sm:text-base">
+            {/* Article Meta */}
+            <div className="flex flex-wrap gap-x-6 gap-y-4 text-[#6B4F45] text-xs sm:text-sm">
 
               <div className="flex items-center gap-2">
                 <FaUser className="text-[#EF6D58]" />
-                webSTWK
+                <span>webSTWK</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <FaCalendarAlt className="text-[#EF6D58]" />
-                July 2026
+                <span>July 2026</span>
               </div>
 
               <div className="flex items-center gap-2">
                 <FaClock className="text-[#EF6D58]" />
-                8 min read
+                <span>8 min read</span>
               </div>
 
             </div>
 
-            {/* Button */}
+            {/* Featured Label - No Link */}
+            <div className="mt-8 flex items-center gap-3">
 
-            <button
-              className="mt-8 md:mt-10 w-full sm:w-fit
-              bg-[#EF6D58]
-              text-white
-              px-6 sm:px-8
-              py-3.5 sm:py-4
-              rounded-xl
-              flex items-center
-              justify-center
-              gap-3
-              hover:gap-5
-              transition-all"
-            >
-              Read Full Article
+              <div className="w-11 h-11 shrink-0 rounded-xl bg-[#EF6D58]/10 border border-[#EF6D58]/20 flex items-center justify-center">
 
-              <FaArrowRight />
-            </button>
+                <FaBookOpen className="text-[#EF6D58] text-lg" />
+
+              </div>
+
+              <div>
+
+                <p className="text-[#391400] font-bold text-sm">
+                  Featured Article
+                </p>
+
+                <p className="text-[#6B4F45] text-xs mt-1">
+                  Handpicked by the WebSTWK team
+                </p>
+
+              </div>
+
+            </div>
 
           </div>
 
-        </div>
+        </motion.div>
+
+        {/* Bottom Note */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 mt-8 text-center"
+        >
+
+          <FaBookOpen className="text-[#EF6D58]" />
+
+          <p className="text-[#6B4F45] text-xs sm:text-sm font-medium">
+            Thoughtful reads. Practical knowledge. Better digital decisions.
+          </p>
+
+        </motion.div>
 
       </div>
     </section>

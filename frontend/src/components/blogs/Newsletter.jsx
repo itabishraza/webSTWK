@@ -1,113 +1,271 @@
-import React from "react";
+import React, { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   FaPaperPlane,
   FaEnvelopeOpenText,
+  FaCheckCircle,
+  FaRegEnvelope,
+  FaArrowRight,
+  FaBolt,
 } from "react-icons/fa";
 
 const Newsletter = () => {
-  return (
-    <section className="bg-[#F3D1BF] py-14 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 md:px-10">
-      <div className="max-w-7xl mx-auto">
+  const shouldReduceMotion = useReducedMotion();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+  });
 
-        <div
-          className="relative overflow-hidden rounded-3xl
-          bg-gradient-to-r from-[#EF6D58] to-[#ff8b6b]
-          px-5 py-10
-          sm:px-8 sm:py-12
-          md:px-12 md:py-14
-          lg:px-16 lg:py-16"
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    // Connect your newsletter API or backend here.
+    console.log("Newsletter Subscription:", formData);
+  };
+
+  const reveal = (delay = 0) => ({
+    initial: shouldReduceMotion
+      ? false
+      : { opacity: 0, y: 35 },
+    whileInView: shouldReduceMotion
+      ? {}
+      : { opacity: 1, y: 0 },
+    viewport: { once: true, amount: 0.2 },
+    transition: {
+      duration: 0.7,
+      delay,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  });
+
+  return (
+    <section className="relative overflow-hidden bg-[#F3D1BF] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+
+      {/* Background Decorations */}
+      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-[#EF6D58]/15 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-32 bottom-0 h-80 w-80 rounded-full bg-white/50 blur-[100px]" />
+
+      <div className="relative mx-auto max-w-7xl">
+
+        {/* Main Newsletter Card */}
+        <motion.div
+          {...reveal()}
+          className="relative overflow-hidden rounded-[28px] bg-[#22233b] shadow-[0_25px_70px_rgba(34,35,59,0.2)] sm:rounded-[36px]"
         >
 
-          {/* Background Glow */}
+          {/* Decorative Background */}
+          <div className="pointer-events-none absolute -right-20 -top-32 h-96 w-96 rounded-full bg-[#EF6D58]/20 blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-40 -left-20 h-96 w-96 rounded-full bg-[#F3D1BF]/10 blur-[100px]" />
 
-          <div className="absolute -top-20 -right-20 w-64 sm:w-72 h-64 sm:h-72 bg-white/10 rounded-full blur-3xl"></div>
+          {/* Decorative Circles */}
+          <div className="pointer-events-none absolute right-10 top-10 hidden h-40 w-40 rounded-full border border-white/10 lg:block" />
+          <div className="pointer-events-none absolute right-20 top-20 hidden h-20 w-20 rounded-full border border-[#EF6D58]/30 lg:block" />
 
-          <div className="absolute -bottom-20 -left-20 w-72 sm:w-80 h-72 sm:h-80 bg-black/10 rounded-full blur-3xl"></div>
+          <div className="relative z-10 grid grid-cols-1 items-center gap-10 px-5 py-10 sm:px-8 sm:py-12 md:px-12 md:py-14 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-16">
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            {/* LEFT CONTENT */}
+            <motion.div {...reveal(0.1)} className="text-center lg:text-left">
 
-            {/* Left */}
-
-            <div className="text-center lg:text-left">
-
-              <div
-                className="w-16 h-16 sm:w-20 sm:h-20
-                rounded-full bg-white/20
-                flex items-center justify-center
-                text-white text-3xl sm:text-4xl
-                mx-auto lg:mx-0 mb-6 sm:mb-8"
+              {/* Icon */}
+              <motion.div
+                animate={
+                  shouldReduceMotion
+                    ? {}
+                    : { y: [0, -8, 0] }
+                }
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="mx-auto mb-7 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/20 bg-[#EF6D58]/20 text-3xl text-[#EF6D58] shadow-lg sm:h-20 sm:w-20 sm:text-4xl lg:mx-0"
               >
                 <FaEnvelopeOpenText />
+              </motion.div>
+
+              {/* Label */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#EF6D58]/30 bg-[#EF6D58]/10 px-4 py-2">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF6D58]" />
+                <span className="text-xs font-bold uppercase tracking-[2px] text-[#EF6D58]">
+                  Stay Connected
+                </span>
               </div>
 
-              <p className="uppercase tracking-[3px] md:tracking-[4px] text-white/80 text-sm font-semibold">
-                Newsletter
-              </p>
-
-              <h2 className="mt-4 text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
-                Stay Updated With
-                <br className="hidden sm:block" />
-                <span className="sm:ml-2">Latest Tech Articles</span>
+              {/* Heading */}
+              <h2 className="mt-6 text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl">
+                Get The Latest
+                <br />
+                <span className="text-[#EF6D58]">
+                  Tech Insights
+                </span>
+                <br />
+                In Your Inbox.
               </h2>
 
-              <p className="text-white/90 text-sm sm:text-base leading-7 sm:leading-8 mt-5 max-w-xl mx-auto lg:mx-0">
+              {/* Description */}
+              <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-gray-300 sm:text-base sm:leading-8 lg:mx-0">
                 Get practical tutorials, React tips, Node.js guides,
                 SEO strategies, web development trends, and business
                 insights delivered directly to your inbox.
               </p>
 
-            </div>
+              {/* Benefits */}
+              <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
 
-            {/* Right */}
-
-            <div>
-
-              <div className="bg-white rounded-3xl shadow-2xl p-5 sm:p-6 md:p-8">
-
-                <h3 className="text-2xl font-bold text-[#391400]">
-                  Subscribe Now
-                </h3>
-
-                <p className="text-[#6B4F45] text-sm sm:text-base mt-3 leading-7">
-                  Join hundreds of developers and business owners
-                  receiving valuable web development content every week.
-                </p>
-
-                <form className="mt-6 sm:mt-8 space-y-4 sm:space-y-5">
-
-                  <input
-                    type="text"
-                    placeholder="Your Name"
-                    className="w-full rounded-xl border border-gray-300 px-4 sm:px-5 py-3 sm:py-4 outline-none focus:border-[#EF6D58] transition"
-                  />
-
-                  <input
-                    type="email"
-                    placeholder="Your Email Address"
-                    className="w-full rounded-xl border border-gray-300 px-4 sm:px-5 py-3 sm:py-4 outline-none focus:border-[#EF6D58] transition"
-                  />
-
-                  <button
-                    type="submit"
-                    className="w-full bg-[#EF6D58] text-white rounded-xl py-3 sm:py-4 font-semibold flex items-center justify-center gap-3 hover:scale-[1.02] transition duration-300"
+                {[
+                  "Latest Tech Updates",
+                  "Practical Tutorials",
+                  "No Spam",
+                ].map((item, index) => (
+                  <motion.div
+                    key={item}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }}
+                    whileInView={shouldReduceMotion ? {} : { opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3 + index * 0.12 }}
+                    className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-gray-200 sm:text-sm"
                   >
-                    Subscribe Now
-                    <FaPaperPlane />
-                  </button>
-
-                </form>
-
-                <p className="text-xs sm:text-sm text-center text-gray-500 mt-5">
-                  No spam. Unsubscribe anytime.
-                </p>
+                    <FaCheckCircle className="text-[#EF6D58]" />
+                    {item}
+                  </motion.div>
+                ))}
 
               </div>
 
-            </div>
+              {/* Bottom Branding */}
+              <div className="mt-10 hidden items-center gap-3 lg:flex">
+                <div className="h-[1px] w-12 bg-[#EF6D58]" />
+                <span className="text-xs font-bold tracking-[3px] text-gray-400">
+                  WEBSTWK INSIGHTS
+                </span>
+              </div>
+
+            </motion.div>
+
+            {/* RIGHT FORM */}
+            <motion.div
+              {...reveal(0.2)}
+              className="relative"
+            >
+
+              {/* Floating Badge */}
+              <div className="absolute -right-2 -top-4 z-20 hidden items-center gap-2 rounded-full border border-white/20 bg-[#EF6D58] px-4 py-2 text-xs font-bold text-white shadow-lg sm:flex">
+                <FaBolt />
+                Join Our Community
+              </div>
+
+              {/* Form Card */}
+              <div className="rounded-3xl border border-white/60 bg-white p-5 shadow-2xl sm:p-7 md:p-8">
+
+                {/* Form Header */}
+                <div className="mb-7">
+
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#EF6D58]/10 text-xl text-[#EF6D58]">
+                    <FaRegEnvelope />
+                  </div>
+
+                  <h3 className="text-2xl font-bold text-[#22233b] sm:text-3xl">
+                    Subscribe Now
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-7 text-[#6B4F45] sm:text-base">
+                    Join developers and business owners receiving
+                    valuable digital insights every week.
+                  </p>
+
+                </div>
+
+                {/* Form */}
+                <form onSubmit={handleSubmit} className="space-y-5">
+
+                  {/* Name */}
+                  <div>
+                    <label
+                      htmlFor="newsletter-name"
+                      className="mb-2 block text-sm font-semibold text-[#391400]"
+                    >
+                      Your Name
+                    </label>
+
+                    <input
+                      id="newsletter-name"
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Enter your name"
+                      autoComplete="name"
+                      required
+                      className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-[#22233b] outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 focus:border-[#EF6D58] focus:bg-white focus:ring-4 focus:ring-[#EF6D58]/10"
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div>
+                    <label
+                      htmlFor="newsletter-email"
+                      className="mb-2 block text-sm font-semibold text-[#391400]"
+                    >
+                      Email Address
+                    </label>
+
+                    <input
+                      id="newsletter-email"
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="Enter your email address"
+                      autoComplete="email"
+                      required
+                      className="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm text-[#22233b] outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 focus:border-[#EF6D58] focus:bg-white focus:ring-4 focus:ring-[#EF6D58]/10"
+                    />
+                  </div>
+
+                  {/* Submit Button */}
+                  <motion.button
+                    type="submit"
+                    whileHover={shouldReduceMotion ? {} : { scale: 1.02 }}
+                    whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+                    className="group flex w-full items-center justify-center gap-3 rounded-xl bg-[#EF6D58] px-5 py-4 font-bold text-white shadow-lg shadow-[#EF6D58]/20 transition-all duration-300 hover:bg-[#e65c47] hover:shadow-xl"
+                  >
+                    Subscribe Now
+
+                    <FaPaperPlane className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </motion.button>
+
+                </form>
+
+                {/* Footer Note */}
+                <div className="mt-6 flex items-center justify-center gap-2 border-t border-gray-100 pt-5">
+                  <FaCheckCircle className="text-xs text-[#EF6D58]" />
+                  <p className="text-center text-xs text-gray-500 sm:text-sm">
+                    No spam. Unsubscribe anytime.
+                  </p>
+                </div>
+
+              </div>
+
+              {/* Bottom Text */}
+              <div className="mt-5 flex items-center justify-center gap-2 text-xs font-medium tracking-wide text-white/60">
+                <span>Powered by</span>
+                <span className="font-bold text-[#EF6D58]">
+                  WebSTWK
+                </span>
+                <FaArrowRight className="text-[#EF6D58]" />
+              </div>
+
+            </motion.div>
 
           </div>
-
-        </div>
+        </motion.div>
 
       </div>
     </section>
